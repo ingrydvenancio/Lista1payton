@@ -1,0 +1,91 @@
+import math
+
+- 1
+def calcular_combustivel():
+    tempo = float(input("Digite o tempo gasto na viagem (em horas): "))
+    velocidade = float(input("Digite a velocidade média (em km/h): "))
+    
+    distancia = tempo * velocidade
+    litros_usados = distancia / 12
+
+    print(f"\nVelocidade média: {velocidade} km/h")
+    print(f"Tempo gasto: {tempo} horas")
+    print(f"Distância percorrida: {distancia:.2f} km")
+    print(f"Litros usados: {litros_usados:.2f} litros\n")
+-2
+def fahrenheit_para_celsius():
+    f = float(input("Digite a temperatura em Fahrenheit: "))
+    c = ((f - 32) * 5) / 9
+    print(f"\nTemperatura em Celsius: {c:.2f}°C\n")
+-3
+def volume_lata_oleo():
+    r = float(input("Digite o raio da lata (em cm): "))
+    altura = float(input("Digite a altura da lata (em cm): "))
+    volume = 3.14159 * r * r * altura
+    print(f"\nVolume da lata: {volume:.2f} cm³\n")
+
+-4
+def trocar_valores():
+    a = input("Digite o valor de A: ")
+    b = input("Digite o valor de B: ")
+    print(f"\nAntes da troca: A = {a}, B = {b}")
+    a, b = b, a
+    print(f"Depois da troca: A = {a}, B = {b}\n")
+
+-5
+def quadrado_numero():
+    numero = int(input("Digite um número inteiro: "))
+    quadrado = numero ** 2
+    print(f"\nO quadrado de {numero} é {quadrado}\n")
+
+-6
+def calcular_prestacao():
+    valor = float(input("Digite o valor da prestação (R$): "))
+    taxa = float(input("Digite a taxa de juros (%): "))
+    tempo = int(input("Digite o tempo de atraso (em dias): "))
+    prestacao = valor + (valor * (taxa / 100) * tempo)
+    print(f"\nValor da prestação em atraso: R$ {prestacao:.2f}\n")
+
+-7
+def custo_coelhos():
+    nr_coelhos = int(input("Digite o número de coelhos: "))
+    custo = (nr_coelhos * 0.70) / 18 + 10
+    print(f"\nCusto total para criação: R$ {custo:.2f}\n")
+
+
+def main():
+    while True:
+        print("Escolha uma opção:")
+        print("1 - Calcular combustível")
+        print("2 - Converter Fahrenheit para Celsius")
+        print("3 - Calcular volume de uma lata de óleo")
+        print("4 - Trocar valores de A e B")
+        print("5 - Calcular o quadrado de um número")
+        print("6 - Calcular prestação em atraso")
+        print("7 - Calcular custo de criação de coelhos")
+        print("0 - Sair")
+        
+        opcao = input("Digite sua opção: ")
+
+        if opcao == '1':
+            calcular_combustivel()
+        elif opcao == '2':
+            fahrenheit_para_celsius()
+        elif opcao == '3':
+            volume_lata_oleo()
+        elif opcao == '4':
+            trocar_valores()
+        elif opcao == '5':
+            quadrado_numero()
+        elif opcao == '6':
+            calcular_prestacao()
+        elif opcao == '7':
+            custo_coelhos()
+        elif opcao == '0':
+            print("Encerrando o programa.")
+            break
+        else:
+            print("Opção inválida! Tente novamente.\n")
+
+if __name__ == "__main__":
+    main()
